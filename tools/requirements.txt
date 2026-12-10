@@ -1,0 +1,6 @@
+# Only needed to REBUILD data/brain.json (the built file is already committed).
+nilearn
+nibabel
+scikit-image
+scipy
+numpy
