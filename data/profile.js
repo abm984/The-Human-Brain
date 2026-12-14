@@ -1,5 +1,6 @@
 // Edit links/details here; the nav, home page and sidebar all read from this file.
 export const NEUROWAVE_URL = 'https://abm984.github.io/neurowave';
+export const FLOWFOCUS_URL = 'https://abm984.github.io/ADHD-assessment/';
 
 export const PROFILE = {
   name: 'Abdullah Bin Masood',

@@ -5,9 +5,9 @@ import { renderLecture } from './views/lecture.js';
 import { renderExplorer } from './views/explorer.js';
 import { renderGlossary } from './views/glossary.js';
 import { buildSearch } from './views/search.js';
-import { NEUROWAVE_URL } from '../data/profile.js';
+import { NEUROWAVE_URL, FLOWFOCUS_URL } from '../data/profile.js';
 
-$('#eegLink').href = NEUROWAVE_URL; $('#eegTab').href = NEUROWAVE_URL;
+$('#eegLink').href = NEUROWAVE_URL; $('#eegTab').href = NEUROWAVE_URL; $('#adhdLink').href = FLOWFOCUS_URL; $('#adhdTab').href = FLOWFOCUS_URL;
 
 const app = $('#app');
 let cleanup = null;

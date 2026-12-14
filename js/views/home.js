@@ -1,7 +1,7 @@
 import { h, icon } from '../util.js';
 import { LECTURES, PARTS, REGION_STYLE, isDone, doneCount, statusBadge } from '../state.js';
 import { BrainViewer } from '../brain3d.js';
-import { NEUROWAVE_URL, PROFILE } from '../../data/profile.js';
+import { NEUROWAVE_URL, FLOWFOCUS_URL, PROFILE } from '../../data/profile.js';
 
 const PART_COLORS = ['#0a84ff', '#30d158', '#ff9f0a', '#bf5af2', '#ff375f'];
 const LINK_STYLE = { GitHub: ['GH', '#3a3a3c'], LinkedIn: ['in', '#0a66c2'], Credly: ['Cr', '#ff6b00'], Instagram: ['Ig', '#e1306c'] };
@@ -42,6 +42,7 @@ export async function renderHome(app) {
     h('div', { class: 'tiles' },
       tile('cube', '#0a84ff', '3D Brain Explorer', 'Slice, inflate and select 31 regions', '#/brain'),
       tile('wave', '#ff9f0a', 'NeuroWave', 'A separate interactive course on EEG', NEUROWAVE_URL, true),
+      tile('target', '#bf5af2', 'Flow Focus', 'ADHD assessment and therapy, a separate site', FLOWFOCUS_URL, true),
       tile('book', '#30d158', 'Glossary', 'Every key term, searchable', '#/glossary')));
 
   for (const p of PARTS) {
