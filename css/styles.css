@@ -177,3 +177,17 @@ footer.site{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
   .grid2{grid-template-columns:1fr}
 }
 @media (min-width:861px){#menuBtn{display:none}}
+
+/* NeuroWave link + Connect card */
+.topnav a.eeg-link{color:var(--warm);border:1px solid rgba(251,191,36,.35)}
+.topnav a.eeg-link:hover{background:rgba(251,191,36,.12);color:var(--warm)}
+.eeg-banner{display:flex;gap:1rem;align-items:center;margin-top:1.2rem;padding:1.1rem 1.3rem;border-radius:var(--radius);border:1px solid rgba(251,191,36,.4);background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(167,139,250,.1));color:var(--text)}
+.eeg-banner:hover{text-decoration:none;border-color:var(--warm)}
+.eeg-banner h3{margin:0 0 .15rem;font-size:1.05rem}
+.eeg-banner p{margin:0;color:var(--muted);font-size:.88rem}
+.eeg-ico{font-size:1.8rem}
+.connect{margin-top:2.5rem;padding:1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.connect h2{margin:0 0 .3rem;font-size:1.3rem}
+.connect p{color:var(--muted);margin:.2rem 0 .8rem}
+.connect .row{flex-wrap:wrap}
+@media (max-width:760px){.topnav a.eeg-link{display:none}}
