@@ -1,4 +1,4 @@
-import { h } from '../util.js';
+import { h, toast } from '../util.js';
 import { LECTURES, PARTS, REGIONS, REGION_STYLE, isDone, toggleDone, statusBadge, videoUrl, youtubeUrl, OCW_URL } from '../state.js';
 import { BrainViewer } from '../brain3d.js';
 import { WIDGETS } from '../widgets/index.js';
@@ -14,6 +14,7 @@ export async function renderLecture(app, l) {
   /* ---- header ---- */
   const doneBtn = h('button', { class: 'btn small' + (isDone(l.n) ? ' on' : ''), onclick: () => {
     const v = toggleDone(l.n); doneBtn.classList.toggle('on', v); doneBtn.textContent = v ? '✓ Understood' : 'Mark as understood';
+    toast(v ? `Lecture ${l.n} marked as understood` : `Lecture ${l.n} unmarked`);
     document.dispatchEvent(new Event('progress'));
   } }, isDone(l.n) ? '✓ Understood' : 'Mark as understood');
   const head = h('header', { class: 'lecture-head' },

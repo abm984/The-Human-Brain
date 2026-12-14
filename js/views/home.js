@@ -1,63 +1,74 @@
-import { h } from '../util.js';
-import { LECTURES, PARTS, REGIONS, REGION_STYLE, isDone, doneCount, statusBadge } from '../state.js';
+import { h, icon } from '../util.js';
+import { LECTURES, PARTS, REGION_STYLE, isDone, doneCount, statusBadge } from '../state.js';
 import { BrainViewer } from '../brain3d.js';
 import { NEUROWAVE_URL, PROFILE } from '../../data/profile.js';
 
+const PART_COLORS = ['#0a84ff', '#30d158', '#ff9f0a', '#bf5af2', '#ff375f'];
+const LINK_STYLE = { GitHub: ['GH', '#3a3a3c'], LinkedIn: ['in', '#0a66c2'], Credly: ['Cr', '#ff6b00'], Instagram: ['Ig', '#e1306c'] };
+
 export async function renderHome(app) {
-  const total = LECTURES.length;
+  const total = LECTURES.length, done = doneCount();
+  const next = LECTURES.find(l => !isDone(l.n));
   const slot = h('div', { class: 'viewer-slot' });
+
+  /* progress ring */
+  const R = 40, C = 2 * Math.PI * R;
+  const ring = h('div', { class: 'ring', html: `<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${done}/${total}</b>` });
+  requestAnimationFrame(() => requestAnimationFrame(() => { const fg = ring.querySelector('.fg'); if (fg) fg.style.strokeDashoffset = C * (1 - done / total); }));
+
   const hero = h('section', { class: 'hero' },
-    h('div', {},
-      h('h1', {}, 'Learn the human brain — ', h('span', { style: { color: 'var(--accent)' } }, 'in 3D.')),
-      h('p', {}, 'An interactive study companion to MIT 9.13 “The Human Brain”. Read all 25 lectures in order, then jump into a real 3D brain: every lecture links to the regions it is about, and every region links back to its lectures.'),
-      h('div', { class: 'row', style: { marginTop: '1rem' } },
-        h('a', { class: 'btn primary', href: '#/lecture/1' }, 'Start with Lecture 1'),
-        h('a', { class: 'btn', href: '#/brain' }, 'Open 3D Brain Explorer'),
-        h('a', { class: 'btn', href: NEUROWAVE_URL, target: '_blank', rel: 'noopener' }, '⚡ Learn EEG (NeuroWave) ↗')),
-      h('div', { style: { marginTop: '1.2rem' } },
-        h('div', { class: 'row', style: { justifyContent: 'space-between', fontSize: '.85rem', color: 'var(--muted)' } },
-          h('span', {}, 'Your progress'), h('span', { id: 'pcount' }, `${doneCount()} / ${total} lectures marked understood`)),
-        h('div', { class: 'progress' }, h('i', { style: { width: (doneCount() / total * 100) + '%' } })))),
+    h('div', { class: 'hero-main' },
+      h('div', { class: 'ring-wrap' }, ring,
+        h('div', {}, h('h3', {}, done === total ? 'Course complete' : done ? 'Your progress' : 'Ready when you are'),
+          h('p', {}, done === total ? 'You marked every lecture as understood.' : `${done} of ${total} lectures marked understood`))),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn primary', href: next ? `#/lecture/${next.n}` : '#/lecture/1' }, next ? (done ? `Continue · Lecture ${next.n}` : 'Start Lecture 1') : 'Review from Lecture 1'),
+        h('a', { class: 'btn', href: '#/brain' }, 'Open 3D brain'))),
     slot);
+
   const viewer = new BrainViewer(slot, {
     regions: REGION_STYLE, showAll: true, autoRotate: true, view: 'oblique',
     onPick: id => { if (id) location.hash = '#/brain/' + id; },
   });
-  const wrap = h('div', {}, hero,
-    h('div', { class: 'cards', style: { marginTop: '1.2rem' } },
-      howCard('📖', 'Course view', 'Follow the lectures in the original order with plain-language explanations, key terms, and interactive demos.'),
-      howCard('🧠', '3D Brain Explorer', 'Rotate, slice, inflate and click a real MRI-based brain; each region explains what it does.'),
-      howCard('🔗', 'Everything is linked', 'Each lecture highlights its regions in 3D; each region lists the lectures that discuss it.'),
-      howCard('🧪', 'Hands-on demos', 'Simulators for fMRI timing, grid cells, number sense, speech, music, theory of mind, attention and more.')));
-  wrap.append(h('a', { class: 'eeg-banner', href: NEUROWAVE_URL, target: '_blank', rel: 'noopener' },
-    h('span', { class: 'eeg-ico' }, '⚡'),
-    h('div', {},
-      h('h3', {}, 'Go deeper: NeuroWave — an interactive EEG course ↗'),
-      h('p', {}, 'Brainwaves, the 10–20 electrode map, sleep and seizure states, ERPs and a signal-cleaning lab, all simulated live in your browser. Opens as a separate site.'))));
+
+  const tile = (ico, color, title, sub, href, ext) => h('a', { class: 'tile', href, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null },
+    h('span', { class: 'app', style: { background: color } }, icon(ico)), h('div', {}, h('b', {}, title + (ext ? ' ↗' : '')), h('small', {}, sub)));
+
+  const wrap = h('div', {},
+    h('div', { class: 'eyebrow' }, 'MIT 9.13 · Study atlas'),
+    h('h1', { class: 'largetitle' }, 'The Human Brain'),
+    h('p', { class: 'subtitle' }, 'Twenty-five lectures in course order, each tied to the regions of a real 3D brain you can rotate, slice and click.'),
+    hero,
+    h('div', { class: 'tiles' },
+      tile('cube', '#0a84ff', '3D Brain Explorer', 'Slice, inflate and select 31 regions', '#/brain'),
+      tile('wave', '#ff9f0a', 'NeuroWave', 'A separate interactive course on EEG', NEUROWAVE_URL, true),
+      tile('book', '#30d158', 'Glossary', 'Every key term, searchable', '#/glossary')));
+
   for (const p of PARTS) {
-    const ls = LECTURES.filter(l => l.part === p.n);
-    wrap.append(h('div', { class: 'part' }, h('h2', {}, `Part ${p.n} · ${p.title}`), h('p', {}, p.blurb)));
-    wrap.append(h('div', { class: 'cards' }, ls.map(l => {
+    const color = PART_COLORS[(p.n - 1) % PART_COLORS.length];
+    wrap.append(h('div', { class: 'section-h' }, `Part ${p.n} · ${p.title}`), p.blurb ? h('div', { class: 'section-sub' }, p.blurb) : null);
+    wrap.append(h('div', { class: 'group' }, LECTURES.filter(l => l.part === p.n).map(l => {
       const b = statusBadge(l);
-      return h('a', { class: 'card' + (isDone(l.n) ? ' done' : ''), href: `#/lecture/${l.n}` },
-        h('span', { class: 'n' }, `LECTURE ${l.n}`),
-        h('h3', {}, l.title),
-        h('p', {}, l.tagline),
-        h('div', { class: 'chips' }, h('span', { class: 'badge ' + b.cls }, b.text),
-          ...l.regions.slice(0, 3).map(r => h('span', { class: 'chip', style: { cursor: 'inherit' } }, h('i', { style: { background: REGIONS[r].color } }), REGIONS[r].name.split(' (')[0]))));
+      return h('a', { class: 'item', href: `#/lecture/${l.n}` },
+        h('span', { class: 'sq', style: { background: color } }, l.n),
+        h('span', { class: 't' }, h('b', {}, l.title), h('small', {}, l.tagline)),
+        h('span', { class: 'end' }, l.status !== 'slides' ? h('span', { class: 'badge ' + b.cls }, b.text) : null, isDone(l.n) ? h('i', { class: 'tick' }) : null, h('i', { class: 'chev' })));
     })));
   }
-  wrap.append(h('section', { class: 'connect' },
-    h('h2', {}, 'Connect'),
-    h('p', {}, 'Built by ', h('b', {}, PROFILE.name), '. ', PROFILE.role, '. Questions, feedback or collaboration are welcome — reach out on any of these:'),
-    h('div', { class: 'row' }, PROFILE.links.map(l =>
-      h('a', { class: 'btn', href: l.href, target: '_blank', rel: 'noopener' }, `${l.icon} ${l.label}`)))));
+
+  wrap.append(h('div', { class: 'section-h' }, 'Connect'),
+    h('p', { class: 'connect-note' }, `Made by ${PROFILE.name}. ${PROFILE.role}. Questions, feedback or collaboration are welcome.`),
+    h('div', { class: 'group' }, PROFILE.links.map(l => {
+      const [abbr, bg] = LINK_STYLE[l.label] || [l.label.slice(0, 2), '#636366'];
+      return h('a', { class: 'item', href: l.href, target: '_blank', rel: 'noopener' },
+        h('span', { class: 'app', style: { background: bg } }, abbr),
+        h('span', { class: 't' }, h('b', {}, l.label), h('small', {}, l.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))),
+        h('span', { class: 'end' }, h('i', { class: 'chev' })));
+    })));
+
   wrap.append(h('footer', { class: 'site' },
     h('p', {}, 'Built from the open course materials of ', h('a', { href: 'https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/', target: '_blank', rel: 'noopener' }, 'MIT OpenCourseWare 9.13 The Human Brain (Spring 2019, Prof. Nancy Kanwisher)'), ', licensed CC BY-NC-SA 4.0. This is an unofficial study aid: explanations are paraphrased and extended, and lectures marked “Study guide” had no slides, video or notes in the provided resources, so they are written from general knowledge.'),
     h('p', {}, '3D brain: fsaverage cortical surface and Destrieux parcellation (FreeSurfer), Harvard-Oxford subcortical atlas (FSL) and AAL3 (cerebellum), via nilearn. For education only — not medical advice.')));
   app.append(wrap);
   return () => viewer.dispose();
-}
-function howCard(icon, title, text) {
-  return h('div', { class: 'card', style: { cursor: 'default' } }, h('h3', {}, icon + ' ' + title), h('p', {}, text));
 }

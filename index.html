@@ -13,13 +13,13 @@
 </head>
 <body>
 <header class="topbar">
-  <button id="menuBtn" class="icon-btn" aria-label="Toggle lecture list">☰</button>
-  <a class="brand" href="#/"><span class="brand-mark">🧠</span><span>Human Brain <b>Atlas</b></span></a>
-  <nav class="topnav">
+  <button id="menuBtn" class="icon-btn" aria-label="Lecture list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#/"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 2.8A3 3 0 0 0 5 13a3 3 0 0 0 1 4.2A3 3 0 0 0 9 20a3 3 0 0 0 3-2V6a2 2 0 0 0-3-2Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 2.8A3 3 0 0 1 19 13a3 3 0 0 1-1 4.2 3 3 0 0 1-3 2.8 3 3 0 0 1-3-2V6a2 2 0 0 1 3-2Z"/></svg></span><span>Human Brain <b>Atlas</b></span></a>
+  <nav class="topnav"><i class="thumb"></i>
     <a href="#/" data-nav="home">Course</a>
     <a href="#/brain" data-nav="brain">3D Brain Explorer</a>
     <a href="#/glossary" data-nav="glossary">Glossary</a>
-    <a id="eegLink" class="eeg-link" href="https://abm984.github.io/neurowave" target="_blank" rel="noopener">⚡ EEG: NeuroWave ↗</a>
+    <a id="eegLink" class="eeg-link" href="https://abm984.github.io/neurowave" target="_blank" rel="noopener">EEG · NeuroWave ↗</a>
   </nav>
   <div class="searchbox">
     <input id="search" type="search" placeholder="Search lectures, regions, terms…" autocomplete="off" aria-label="Search">
@@ -30,6 +30,14 @@
   <aside id="sidebar" class="sidebar" aria-label="Lectures"></aside>
   <main id="app" class="main" tabindex="-1"></main>
 </div>
+<div id="scrim"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav class="tabbar" aria-label="Main">
+  <a href="#/" data-nav="home"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></span>Course</a>
+  <a href="#/brain" data-nav="brain"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 3.5 7.2v9.6l8.5 4.7 8.5-4.7V7.2z"/><path d="m3.5 7.2 8.5 4.7 8.5-4.7M12 11.9v9.6"/></svg></span>3D Brain</a>
+  <a href="#/glossary" data-nav="glossary"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>Glossary</a>
+  <a id="eegTab" href="https://abm984.github.io/neurowave" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-7 4.2 14 3-10 1.8 3h4.3"/></svg></span>EEG</a>
+</nav>
 <noscript><p style="padding:2rem">This app needs JavaScript.</p></noscript>
 <script type="module" src="js/main.js"></script>
 </body>
