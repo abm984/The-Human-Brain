@@ -1,4 +1,4 @@
-import { h, $, $$, paintRange } from './util.js';
+import { h, $, $$, paintRange, toast } from './util.js';
 import { LECTURES, PARTS, REGIONS, REGION_STYLE, isDone, lectureByNum } from './state.js';
 import { renderHome } from './views/home.js';
 import { renderLecture } from './views/lecture.js';
@@ -102,3 +102,15 @@ buildSearch($('#search'), $('#searchResults'));
 buildSidebar();
 window.addEventListener('hashchange', route);
 route();
+
+/* light / dark switch (remembered in localStorage; defaults to dark) */
+const themeBtn = $('#themeBtn');
+function applyTheme(t, announce) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.setAttribute('aria-checked', String(t === 'dark'));
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Dark mode on' : 'Dark mode off');
+  try { localStorage.setItem('theme', t); } catch {}
+  if (announce) toast(t === 'dark' ? 'Dark mode' : 'Light mode');
+}
+themeBtn.setAttribute('aria-checked', String(document.documentElement.dataset.theme !== 'light'));
+themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true));
